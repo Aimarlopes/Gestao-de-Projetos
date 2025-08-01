@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - Gerenciamento de Projetos</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div id="app"></div>
+
+    <script>
+        // Dados das perguntas
+        const questionsData = [
+            {
+                id: 1,
+                question: "Qual das seguintes afirmações sobre a construção da Grande Pirâmide de Gizé está correta, de acordo com a história do gerenciamento de projetos?",
+                correctAnswer: "Os blocos de granito para as câmaras do rei foram extraídos de pedreiras a mais de 400 km de distância.",
+                options: [
+                    "Foi concluída em aproximadamente 50 anos, utilizando uma força de trabalho de 5.000 pessoas.",
+                    "Os blocos de granito para as câmaras do rei foram extraídos de pedreiras a mais de 400 km de distância.",
+                    "As ferramentas utilizadas eram avançadas para a época, permitindo um corte rápido dos blocos de pedra.",
+                    "O projeto foi finalizado com o apoio significativo da alta administração, conforme registros da época.",
+                    "A principal inovação na gestão foi a introdução de gráficos de Gantt para cronogramar as tarefas."
+                ],
+                correctIndex: 1
+            },
+            {
+                id: 2,
+                question: "De acordo com o vídeo, qual foi um dos obstáculos mais óbvios na construção da Grande Pirâmide de Gizé, sob a ótica do gerenciamento de projetos?",
+                correctAnswer: "A força de trabalho e a logística de extração de materiais de locais distantes.",
+                options: [
+                    "A falta de recursos financeiros para o projeto.",
+                    "A inexperiência dos arquitetos e engenheiros da época.",
+                    "A força de trabalho e a logística de extração de materiais de locais distantes.",
+                    "A ausência de qualquer forma de supervisão ou planejamento.",
+                    "O clima adverso que impedia o trabalho contínuo."
+                ],
+                correctIndex: 2
+            },
+            {
+                id: 3,
+                question: "Na era medieval, qual era o papel do gerente de projeto no Reino Unido, conforme descrito no vídeo?",
+                correctAnswer: "Eram trabalhadores da construção civil que sabiam fortificar fortalezas.",
+                options: [
+                    "Eram membros da realeza que financiavam os projetos.",
+                    "Eram líderes militares que coordenavam exércitos em batalha.",
+                    "Eram trabalhadores da construção civil que sabiam fortificar fortalezas.",
+                    "Eram estudiosos que desenvolviam teorias de planejamento.",
+                    "Eram mercadores que gerenciavam o comércio de materiais de construção."
+                ],
+                correctIndex: 2
+            },
+            {
+                id: 4,
+                question: "Quais elementos arquitetônicos eram utilizados para dificultar ou impedir a entrada de invasores nas fortalezas medievais, de acordo com o vídeo?",
+                correctAnswer: "Escadarias em sentido horário e portas mais baixas no topo das escadas.",
+                options: [
+                    "Portas giratórias e paredes de vidro.",
+                    "Escadarias em sentido horário e portas mais baixas no topo das escadas.",
+                    "Labirintos subterrâneos e armadilhas de fogo.",
+                    "Torres de observação e poços de água profundos.",
+                    "Pontes levadiças eletrônicas e muros retráteis."
+                ],
+                correctIndex: 1
+            },
+            {
+                id: 5,
+                question: "No século XIX, com o advento da Primeira Revolução Industrial e a necessidade de grandes espaços para fábricas, qual nova figura surgiu para organizar e controlar os projetos?",
+                correctAnswer: "Os supervisores de projetos, que incorporavam negócios, finanças e habilidades gerenciais.",
+                options: [
+                    "O artista principal, pois os projetos eram considerados arte.",
+                    "Os supervisores de projetos, que incorporavam negócios, finanças e habilidades gerenciais.",
+                    "Os operários-chefes, que eram os mais experientes em cada tarefa.",
+                    "Os contadores, que controlavam apenas os aspectos financeiros dos projetos.",
+                    "Os inventores, que desenvolviam novas tecnologias para construção."
+                ],
+                correctIndex: 1
+            },
+            {
+                id: 6,
+                question: "Durante o século XIX, enquanto a tecnologia avançava rapidamente, o que se manteve praticamente inalterado em relação aos projetos de construção?",
+                correctAnswer: "As ferramentas para projetos.",
+                options: [
+                    "Os métodos de contratação de mão de obra.",
+                    "O processo de aprovação de orçamentos.",
+                    "As ferramentas para projetos.",
+                    "A legislação de segurança no trabalho.",
+                    "A forma de comercialização dos produtos das fábricas."
+                ],
+                correctIndex: 2
+            },
+            {
+                id: 7,
+                question: "Quais foram as contribuições de Frederick Taylor e Henry Gantt para o gerenciamento de projetos no início do século XX?",
+                correctAnswer: "Taylor focou em quebrar elementos de um processo para melhorar a produtividade, e Gantt criou o gráfico de Gantt.",
+                options: [
+                    "Taylor criou o PERT, e Gantt o CPM.",
+                    "Taylor focou em quebrar elementos de um processo para melhorar a produtividade, e Gantt criou o gráfico de Gantt.",
+                    "Taylor desenvolveu a WBS, e Gantt introduziu a gestão de riscos.",
+                    "Ambos foram responsáveis pela criação das certificações PMP.",
+                    "Ambos trabalharam juntos na construção do Empire State Building."
+                ],
+                correctIndex: 1
+            },
+            {
+                id: 8,
+                question: "Como a Segunda Revolução Industrial, com a introdução de motores a combustão e eletricidade, impactou o gerenciamento de projetos?",
+                correctAnswer: "Influenciou as tecnologias de produção em massa e desenvolveu técnicas de coordenação para maior controle dos gerentes.",
+                options: [
+                    "Aboliu a necessidade de supervisores de projetos.",
+                    "Levou ao abandono das técnicas de coordenação.",
+                    "Influenciou as tecnologias de produção em massa e desenvolveu técnicas de coordenação para maior controle dos gerentes.",
+                    "Tornou os projetos mais caros e menos eficientes.",
+                    "Diminuiu a complexidade dos projetos de construção."
+                ],
+                correctIndex: 2
+            },
+            {
+                id: 9,
+                question: "O que tornou o Empire State Building um projeto notável em termos de gerenciamento, sendo o primeiro projeto de construção comercial a utilizar qual técnica?",
+                correctAnswer: "A técnica de \"fast track\", sobrepondo tarefas para economizar tempo.",
+                options: [
+                    "A técnica de construção modular, com elementos pré-fabricados.",
+                    "A técnica de \"fast track\", sobrepondo tarefas para economizar tempo.",
+                    "A implementação de um sistema de automação completo para a obra.",
+                    "A utilização de robôs para tarefas repetitivas.",
+                    "A total ausência de um cronograma, priorizando a flexibilidade."
+                ],
+                correctIndex: 1
+            },
+            {
+                id: 10,
+                question: "Quais foram os resultados notáveis da construção do Empire State Building em relação ao seu cronograma e orçamento?",
+                correctAnswer: "Foi concluído 3 meses antes do prazo e com $18.3 milhões abaixo do orçamento.",
+                options: [
+                    "Foi concluído 3 meses antes do prazo e com $18.3 milhões abaixo do orçamento.",
+                    "Foi concluído no prazo, mas estourou o orçamento em $18.3 milhões.",
+                    "Teve um atraso de 3 meses, mas manteve o orçamento original.",
+                    "Foi entregue com um ano de atraso e $50 milhões acima do orçamento.",
+                    "Não há dados precisos sobre seu desempenho em relação a prazo e custo."
+                ],
+                correctIndex: 0
+            },
+            {
+                id: 11,
+                question: "Na Terceira Revolução Industrial, quais ferramentas foram inventadas pelos militares dos EUA e pela DuPont, respectivamente, para planejamento e controle de projetos?",
+                correctAnswer: "PERT para os militares e CPM para a DuPont.",
+                options: [
+                    "PERT para os militares e CPM para a DuPont.",
+                    "CPM para os militares e PERT para a DuPont.",
+                    "WBS para os militares e PMP para a DuPont.",
+                    "Gráfico de Gantt para os militares e Fast Track para a DuPont.",
+                    "Gestão de riscos para os militares e Gestão de stakeholders para a DuPont."
+                ],
+                correctIndex: 0
+            },
+            {
+                id: 12,
+                question: "Qual ferramenta de projeto, introduzida pela defesa dos Estados Unidos, organiza o escopo de um projeto agrupando elementos de trabalho?",
+                correctAnswer: "A Estrutura de Divisão de Trabalho (WBS - Work Breakdown Structure).",
+                options: [
+                    "O Cronograma de Gantt.",
+                    "O PERT (Program Evaluation and Review Technique).",
+                    "A Estrutura de Divisão de Trabalho (WBS - Work Breakdown Structure).",
+                    "O CPM (Critical Path Method).",
+                    "O Relatório de Desempenho (Performance Report)."
+                ],
+                correctIndex: 2
+            },
+            {
+                id: 13,
+                question: "Quando o gerenciamento de projetos se tornou amplamente utilizado e qual instituto foi criado, introduzindo quais conceitos inicialmente?",
+                correctAnswer: "Na década de 70, o PMI (Project Management Institute), com foco em tempo, custo e qualidade.",
+                options: [
+                    "Na década de 50, o DuPont, com foco em custo e qualidade.",
+                    "Na década de 70, o PMI (Project Management Institute), com foco em tempo, custo e qualidade.",
+                    "Na década de 80, o IEEE, com foco em tecnologia e inovação.",
+                    "Na década de 90, a ISO, com foco em padronização e certificação.",
+                    "Em 2013, o Scrum Alliance, com foco em agilidade."
+                ],
+                correctIndex: 1
+            },
+            {
+                id: 14,
+                question: "Qual foi a sequência de introdução das seguintes áreas de conhecimento ou conceitos no gerenciamento de projetos, de acordo com o vídeo?",
+                correctAnswer: "Gestão de riscos (anos 80), certificações profissionais (anos 90), gestão de stakeholders (2013).",
+                options: [
+                    "Gestão de riscos (anos 90), certificações profissionais (anos 80), gestão de stakeholders (2013).",
+                    "Certificações profissionais (anos 80), gestão de riscos (anos 90), gestão de stakeholders (2013).",
+                    "Gestão de riscos (anos 80), certificações profissionais (anos 90), gestão de stakeholders (2013).",
+                    "Gestão de stakeholders (2013), gestão de riscos (anos 80), certificações profissionais (anos 90).",
+                    "Certificações profissionais (2013), gestão de stakeholders (anos 80), gestão de riscos (anos 90)."
+                ],
+                correctIndex: 2
+            },
+            {
+                id: 15,
+                question: "Segundo o relatório PM Survey de 2012, qual porcentagem da alta administração das organizações dava pouco ou nenhum apoio a iniciativas relacionadas ao gerenciamento de projetos?",
+                correctAnswer: "8%.",
+                options: [
+                    "51%.",
+                    "27%.",
+                    "21%.",
+                    "8%.",
+                    "100%."
+                ],
+                correctIndex: 3
+            },
+            {
+                id: 16,
+                question: "Conforme o relatório PM Survey de 2012, qual a percepção das organizações em relação aos profissionais certificados PMP?",
+                correctAnswer: "Apenas 21% das organizações são indiferentes quanto a ter ou não profissionais certificados PMP.",
+                options: [
+                    "Apenas 21% das organizações são indiferentes quanto a ter ou não profissionais certificados PMP.",
+                    "A maioria das organizações não vê valor na certificação PMP.",
+                    "Somente 8% das organizações exigem ou pretendem exigir profissionais certificados PMP.",
+                    "A certificação PMP é vista como um diferencial por menos de 10% das organizações.",
+                    "Apenas as empresas de alta tecnologia consideram a certificação PMP relevante."
+                ],
+                correctIndex: 0
+            }
+        ];
+
+        // Estado da aplicação
+        let currentState = {
+            studyMode: false,
+            currentCardIndex: 0,
+            selectedAnswer: null,
+            score: { correct: 0, incorrect: 0 },
+            showResult: false,
+            studyComplete: false,
+            shuffledQuestions: []
+        };
+
+        // Função para embaralhar array
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Função para iniciar estudo
+        function startStudy() {
+            currentState.studyMode = true;
+            currentState.currentCardIndex = 0;
+            currentState.score = { correct: 0, incorrect: 0 };
+            currentState.selectedAnswer = null;
+            currentState.showResult = false;
+            currentState.studyComplete = false;
+            currentState.shuffledQuestions = shuffleArray(questionsData);
+            render();
+        }
+
+        // Função para selecionar resposta
+        function selectAnswer(optionIndex) {
+            if (currentState.selectedAnswer !== null) return;
+            
+            currentState.selectedAnswer = optionIndex;
+            currentState.showResult = true;
+            
+            const currentCard = currentState.shuffledQuestions[currentState.currentCardIndex];
+            const isCorrect = optionIndex === currentCard.correctIndex;
+            
+            if (isCorrect) {
+                currentState.score.correct++;
+            } else {
+                currentState.score.incorrect++;
+            }
+            render();
+        }
+
+        // Função para próxima pergunta
+        function nextCard() {
+            if (currentState.currentCardIndex < currentState.shuffledQuestions.length - 1) {
+                currentState.currentCardIndex++;
+                currentState.selectedAnswer = null;
+                currentState.showResult = false;
+            } else {
+                currentState.studyComplete = true;
+            }
+            render();
+        }
+
+        // Função para reiniciar estudo
+        function restartStudy() {
+            currentState.currentCardIndex = 0;
+            currentState.selectedAnswer = null;
+            currentState.showResult = false;
+            currentState.score = { correct: 0, incorrect: 0 };
+            currentState.studyComplete = false;
+            currentState.shuffledQuestions = shuffleArray(questionsData);
+            render();
+        }
+
+        // Função para voltar ao início
+        function goHome() {
+            currentState.studyMode = false;
+            currentState.currentCardIndex = 0;
+            currentState.selectedAnswer = null;
+            currentState.showResult = false;
+            currentState.studyComplete = false;
+            render();
+        }
+
+        // Função para obter estilo da opção
+        function getOptionStyle(optionIndex) {
+            if (currentState.selectedAnswer === null) {
+                return 'bg-white border-gray-300 hover:bg-blue-50 hover:border-blue-300 cursor-pointer transform hover:scale-105 transition-all duration-200';
+            }
+            
+            const currentCard = currentState.shuffledQuestions[currentState.currentCardIndex];
+            if (optionIndex === currentCard.correctIndex) {
+                return 'bg-green-100 border-green-400 text-green-800 transform scale-105';
+            }
+            
+            if (optionIndex === currentState.selectedAnswer && optionIndex !== currentCard.correctIndex) {
+                return 'bg-red-100 border-red-400 text-red-800 transform scale-105';
+            }
+            
+            return 'bg-gray-100 border-gray-300 text-gray-600';
+        }
+
+        // Função de renderização
+        function render() {
+            const app = document.getElementById('app');
+            
+            if (!currentState.studyMode) {
+                // Tela inicial
+                app.innerHTML = `
+                    <div class="max-w-4xl mx-auto p-6 min-h-screen">
+                        <div class="bg-white rounded-lg shadow-md p-8 mb-6 text-center fade-in">
+                            <div class="flex items-center justify-center gap-4 mb-4">
+                                <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h1 class="text-4xl font-bold text-gray-800 mb-3">Flashcards - Gerenciamento de Projetos</h1>
+                            <p class="text-gray-600 text-lg mb-6">Teste seus conhecimentos sobre a história e conceitos do gerenciamento de projetos</p>
+                            <div class="bg-blue-50 p-4 rounded-lg mb-6">
+                                <p class="text-blue-800"><strong>16 perguntas</strong> com <strong>5 alternativas</strong> cada</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-md p-8 mb-6 fade-in">
+                            <h2 class="text-2xl font-semibold mb-4 text-gray-800 text-center">📚 Tópicos Abordados</h2>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h3 class="font-semibold text-blue-600 mb-2">História Clássica</h3>
+                                    <ul class="text-gray-700 space-y-1">
+                                        <li>• Pirâmides de Gizé</li>
+                                        <li>• Era Medieval</li>
+                                        <li>• Revoluções Industriais</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h3 class="font-semibold text-green-600 mb-2">Era Moderna</h3>
+                                    <ul class="text-gray-700 space-y-1">
+                                        <li>• Frederick Taylor & Henry Gantt</li>
+                                        <li>• Empire State Building</li>
+                                        <li>• PERT, CPM, WBS</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h3 class="font-semibold text-purple-600 mb-2">PMI & Certificações</h3>
+                                    <ul class="text-gray-700 space-y-1">
+                                        <li>• Project Management Institute</li>
+                                        <li>• Evolução das áreas de conhecimento</li>
+                                        <li>• Estatísticas PM Survey 2012</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h3 class="font-semibold text-orange-600 mb-2">Ferramentas & Métodos</h3>
+                                    <ul class="text-gray-700 space-y-1">
+                                        <li>• Gráfico de Gantt</li>
+                                        <li>• Técnica Fast Track</li>
+                                        <li>• Gestão de Stakeholders</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-md p-8 text-center fade-in">
+                            <button onclick="startStudy()" 
+                                    class="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-12 py-4 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-300 text-xl font-medium shadow-lg transform hover:scale-105 pulse-animation">
+                                🚀 Começar Estudo (16 Perguntas)
+                            </button>
+                            <p class="text-gray-500 mt-4">Boa sorte! 📚</p>
+                        </div>
+                    </div>
+                `;
+            } else if (currentState.studyComplete) {
+                // Tela de resultados
+                const totalAnswered = currentState.score.correct + currentState.score.incorrect;
+                const accuracy = totalAnswered > 0 ? Math.round((currentState.score.correct / totalAnswered) * 100) : 0;
+                
+                let performance = '';
+                let performanceColor = '';
+                if (accuracy >= 90) {
+                    performance = 'Excelente! 🏆';
+                    performanceColor = 'text-yellow-600';
+                } else if (accuracy >= 70) {
+                    performance = 'Muito Bom! 🎉';
+                    performanceColor = 'text-green-600';
+                } else if (accuracy >= 50) {
+                    performance = 'Bom! 👍';
+                    performanceColor = 'text-blue-600';
+                } else {
+                    performance = 'Continue Estudando! 📚';
+                    performanceColor = 'text-orange-600';
+                }
+
+                app.innerHTML = `
+                    <div class="max-w-2xl mx-auto p-6 min-h-screen">
+                        <div class="bg-white rounded-lg shadow-md p-8 text-center fade-in">
+                            <div class="mb-6">
+                                <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <h1 class="text-3xl font-bold text-gray-800 mb-2">Estudo Concluído!</h1>
+                                <p class="text-gray-600">Confira seu desempenho</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-6 mb-8">
+                                <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                                    <div class="text-4xl font-bold text-green-600 mb-2">${currentState.score.correct}</div>
+                                    <div class="text-green-700 font-medium">✅ Acertos</div>
+                                </div>
+                                <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                                    <div class="text-4xl font-bold text-red-600 mb-2">${currentState.score.incorrect}</div>
+                                    <div class="text-red-700 font-medium">❌ Erros</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-8">
+                                <div class="text-5xl font-bold text-blue-600 mb-2">${accuracy}%</div>
+                                <div class="text-gray-600 mb-2">Taxa de Acerto</div>
+                                <div class="text-2xl font-semibold ${performanceColor}">${performance}</div>
+                            </div>
+
+                            <div class="flex gap-4 justify-center flex-wrap">
+                                <button onclick="restartStudy()" 
+                                        class="flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                    🔄 Estudar Novamente
+                                </button>
+                                <button onclick="goHome()" 
+                                        class="flex items-center gap-2 bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 transition-colors">
+                                    🏠 Voltar ao Início
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Modo de estudo
+                const currentCard = currentState.shuffledQuestions[currentState.currentCardIndex];
+                const totalQuestions = currentState.shuffledQuestions.length;
+                const progressPercent = ((currentState.currentCardIndex + 1) / totalQuestions) * 100;
+
+                app.innerHTML = `
+                    <div class="max-w-3xl mx-auto p-6 min-h-screen">
+                        <!-- Header com progresso -->
+                        <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                            <div class="flex justify-between items-center mb-4">
+                                <h1 class="text-2xl font-bold text-gray-800">📖 Modo Estudo</h1>
+                                <button onclick="goHome()" class="text-gray-500 hover:text-gray-700 p-2 rounded-lg hover:bg-gray-100" title="Voltar ao início">
+                                    🏠
+                                </button>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="flex justify-between text-sm text-gray-600 mb-2">
+                                    <span>Pergunta ${currentState.currentCardIndex + 1} de ${totalQuestions}</span>
+                                    <span>✅ ${currentState.score.correct} | ❌ ${currentState.score.incorrect}</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full transition-all duration-500" style="width: ${progressPercent}%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pergunta -->
+                        <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                            <h2 class="text-lg font-semibold text-blue-800 mb-4">❓ Pergunta:</h2>
+                            <p class="text-xl text-gray-800 leading-relaxed">${currentCard.question}</p>
+                        </div>
+
+                        <!-- Alternativas -->
+                        <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">🎯 Escolha a resposta correta:</h3>
+                            <div class="space-y-3">
+                                ${currentCard.options.map((option, index) => `
+                                    <button onclick="selectAnswer(${index})"
+                                            ${currentState.selectedAnswer !== null ? 'disabled' : ''}
+                                            class="w-full p-4 text-left border-2 rounded-lg transition-all duration-200 ${getOptionStyle(index)}">
+                                        <div class="flex items-start gap-3">
+                                            <span class="flex-shrink-0 font-bold text-lg">
+                                                ${String.fromCharCode(65 + index)})
+                                            </span>
+                                            <span class="flex-1">${option}</span>
+                                        </div>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Feedback e botão próximo -->
+                        ${currentState.showResult ? `
+                            <div class="bg-white rounded-lg shadow-md p-6 text-center fade-in">
+                                <div class="inline-flex items-center gap-3 px-6 py-3 rounded-lg mb-6 text-lg font-medium ${
+                                    currentState.selectedAnswer === currentCard.correctIndex 
+                                        ? 'bg-green-100 text-green-800' 
+                                        : 'bg-red-100 text-red-800'
+                                }">
+                                    ${currentState.selectedAnswer === currentCard.correctIndex ? '✅ Resposta Correta!' : '❌ Resposta Incorreta!'}
+                                </div>
+                                
+                                <button onclick="nextCard()"
+                                        class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors text-lg font-medium transform hover:scale-105">
+                                    ${currentState.currentCardIndex < totalQuestions - 1 ? '➡️ Próxima Pergunta' : '🏁 Ver Resultados'}
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            render();
+        });
+    </script>
+</body>
+</html>
